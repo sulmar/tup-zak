@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TupZak.Embedding/TupZak.Embedding.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TupZak.Embedding.Tests/TupZak.Embedding.Tests.csproj" />
+  </Folder>
+</Solution>

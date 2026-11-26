@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tup Żak — wyszukiwanie miejsc</title>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Tup Żak</h1>
+    <p>Opisz własnymi słowami, czego potrzebujesz. Wskażę miejsce i jego wejście na mapie.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-label="Wyszukiwanie">
+      <form id="search-form">
+        <label for="query">Twoja potrzeba</label>
+        <textarea id="query" rows="3" maxlength="500"
+          placeholder="np. Mam godzinę do zajęć. Szukam spokojnego miejsca, gdzie mogę się pouczyć i napić kawy."></textarea>
+
+        <div class="examples" aria-label="Przykładowe pytania">
+          <button type="button" class="chip" data-query="Gdzie mogę w ciszy przygotować się do egzaminu?">Cisza przed egzaminem</button>
+          <button type="button" class="chip" data-query="Chcę coś zjeść między zajęciami.">Coś do jedzenia</button>
+          <button type="button" class="chip" data-query="Szukam miejsca do nauki z wejściem bez schodów">Nauka bez schodów</button>
+        </div>
+
+        <button type="submit" id="submit" class="primary">Szukaj</button>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="requirements" class="requirements" hidden></div>
+      <ol id="results" class="results"></ol>
+
+      <p class="disclaimer">
+        Podobieństwo mierzy zgodność znaczenia tekstów. Nie jest prawdopodobieństwem, że miejsce jest dobrym wyborem.
+      </p>
+    </section>
+
+    <section class="map-wrap" aria-label="Mapa kampusu">
+      <div id="map" role="img" aria-label="Mapa kampusu z budynkami i wejściami"></div>
+      <div class="legend">
+        <span><i class="dot dot-entrance"></i> wejście</span>
+        <span><i class="dot dot-result"></i> wynik wyszukiwania</span>
+        <span><i class="dot dot-active"></i> wybrany wynik</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "_comment": "Fikcyjne dane demonstracyjne. Opisy, udogodnienia i flagi (cisza, jedzenie, wejście bez schodów) są wymyślone na potrzeby laboratorium.",
+  "places": [
+    {
+      "id": "P1",
+      "name": "Czytelnia",
+      "buildingId": "A",
+      "entranceId": "A2",
+      "description": "Cicha czytelnia z długimi stołami i lampkami przy miejscu. Przeznaczona do samodzielnej nauki i przygotowania do egzaminów. Obowiązuje zakaz rozmów.",
+      "tags": ["cisza", "nauka", "egzamin", "skupienie"],
+      "amenities": ["gniazdka przy stołach", "Wi-Fi", "szafki na książki"],
+      "quiet": true,
+      "food": false,
+      "stepFreeEntrance": true
+    },
+    {
+      "id": "P2",
+      "name": "Kawiarnia Kampusowa",
+      "buildingId": "B",
+      "entranceId": "B1",
+      "description": "Kawiarnia z kawą, herbatą i przekąskami. Gwarna, z miejscami do rozmów przy małych stolikach. Dobre miejsce na krótką przerwę między zajęciami.",
+      "tags": ["kawa", "przerwa", "rozmowa", "przekąski"],
+      "amenities": ["ekspres do kawy", "kasa przy ladzie", "Wi-Fi"],
+      "quiet": false,
+      "food": true,
+      "stepFreeEntrance": false
+    },
+    {
+      "id": "P3",
+      "name": "Strefa nauki w holu",
+      "buildingId": "C",
+      "entranceId": "C2",
+      "description": "Otwarta przestrzeń w holu z kanapami i stolikami do pracy w grupie. Słychać ruch studentów, więc nie nadaje się do pracy wymagającej ciszy.",
+      "tags": ["nauka", "praca grupowa", "projekty", "Wi-Fi"],
+      "amenities": ["stoliki grupowe", "tablica", "gniazdka"],
+      "quiet": false,
+      "food": false,
+      "stepFreeEntrance": true
+    },
+    {
+      "id": "P4",
+      "name": "Stołówka",
+      "buildingId": "B",
+      "entranceId": "B3",
+      "description": "Duża stołówka z ciepłymi daniami dnia, zupami i zestawami obiadowymi. Czynna w godzinach przerw między zajęciami.",
+      "tags": ["jedzenie", "obiad", "zupa", "posiłek"],
+      "amenities": ["bufet", "kasa", "tace"],
+      "quiet": false,
+      "food": true,
+      "stepFreeEntrance": true
+    },
+    {
+      "id": "P5",
+      "name": "Laboratorium komputerowe",
+      "buildingId": "C",
+      "entranceId": "C4",
+      "description": "Sala z komputerami stacjonarnymi do zajęć z programowania i pracy projektowej. Wymaga zgody prowadzącego na użycie poza zajęciami.",
+      "tags": ["komputery", "programowanie", "laboratorium", "praca projektowa"],
+      "amenities": ["komputery stacjonarne", "projektor", "oprogramowanie uczelniane"],
+      "quiet": true,
+      "food": false,
+      "stepFreeEntrance": false
+    },
+    {
+      "id": "P6",
+      "name": "Dziedziniec",
+      "buildingId": "B",
+      "entranceId": "B4",
+      "description": "Zielona, cicha przestrzeń na świeżym powietrzu z ławkami i fontanną. Dobre miejsce na krótki odpoczynek i oderwanie się od nauki.",
+      "tags": ["odpoczynek", "powietrze", "spokój", "zieleń"],
+      "amenities": ["ławki", "fontanna", "kosze na śmieci"],
+      "quiet": true,
+      "food": false,
+      "stepFreeEntrance": true
+    }
+  ]
+}

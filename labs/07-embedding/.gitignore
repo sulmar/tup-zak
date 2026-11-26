@@ -1,0 +1,8 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+TestResults/
+# Cache wektorów generowany przez aplikację (można go usunąć i odtworzyć)
+data/place-embeddings.json
