@@ -1,6 +1,6 @@
-# campus-ai-assistant
+# Tup Żak
 
-**campus-ai-assistant** to referencyjny projekt asystenta AI, który pomaga studentom odnaleźć się na kampusie i ułatwia im codzienne życie na uczelni.
+**Tup Żak** to referencyjny projekt asystenta AI, który pomaga studentom odnaleźć się na kampusie i ułatwia im codzienne życie na uczelni.
 
 Projekt jest wykorzystywany podczas zajęć dydaktycznych jako wspólny przypadek do analizy, projektowania i eksperymentowania z różnymi sposobami realizacji systemu.
 
