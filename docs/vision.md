@@ -1,4 +1,4 @@
-# campus-ai-assistant
+# Tup Żak
 
 Studenci pierwszego roku często mają trudności ze znalezieniem sal, budynków
 i innych miejsc na kampusie. Chcemy stworzyć asystenta AI, który pomoże im
