@@ -11,6 +11,9 @@ Projekt będzie rozwijany stopniowo wraz z kolejnymi etapami analizy i projektow
 Na początek:
 
 - [Wizja](docs/vision.md)
+- [Architektura](docs/architecture/readme.md) — diagramy C4 (kontekst, kontenery, komponenty, kod)
+- [Wymagania](docs/requirements.md) i [słownik pojęć](docs/glossary.md)
+- [Przypadki użycia](docs/use-cases/README.md)
 
 ## Laboratoria
 
@@ -22,16 +25,24 @@ Na początek:
 ## Struktura
 
 ```text
-campus-ai-assistant/
+tup-zak/
 ├── README.md
 ├── docs/
 │   ├── vision.md
 │   ├── glossary.md
-│   └── requirements.md
+│   ├── requirements.md
+│   ├── sequence-diagram.md
+│   ├── state-diagram.md
+│   ├── architecture/
+│   │   ├── readme.md
+│   │   └── diagrams/        # C4: c1-context, c2-container, c3-component, c4-code (.puml + .svg)
+│   ├── tasks/
+│   └── use-cases/
 ├── labs/
 │   ├── 03-tool-calling/
 │   ├── 04-mcp/
-│   └── 05-skills/
+│   ├── 05-skills/
+│   └── 07-embedding/
 └── src/
 ```
 
