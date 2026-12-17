@@ -1,6 +1,19 @@
 # Architektura systemu TupŻak
 
-Architekturę systemu przedstawiono za pomocą [modelu C4](https://c4model.com/) na czterech poziomach szczegółowości. Diagramy są zapisane w formacie PlantUML (`diagrams/*.puml`); wersje SVG to wyrenderowane obrazy tych źródeł.
+## Diagram komponentów UML
+Na podstawie przypadków użycia oraz diagramów sekwencji wyodrębniono główne komponenty systemu, ich odpowiedzialności i zależności.
+
+![Diagram komponentów](diagrams/component-diagram.svg)
+
+Poziomy abstrakcji
+Na powyższym diagramie przedstawiono elementy o różnych poziomach szczegółowości, takie jak użytkownik, aplikacja kliencka, komponenty i baza danych.
+
+Wraz ze wzrostem złożoności systemu przedstawienie całej architektury na jednym diagramie staje się coraz trudniejsze.
+
+## Model C4
+Aby uporządkować opis architektury, zastosowano [model C4](https://c4model.com/), który pozwala przedstawiać system na czterech poziomach szczegółowości.
+
+
 
 ## C1 – Kontekst systemu
 

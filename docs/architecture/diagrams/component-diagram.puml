@@ -1,0 +1,40 @@
+@startuml
+title TupŻak - Diagram komponentów UML (zgodny z C2 i C3)
+
+actor "Student" as student
+
+node "Klient" {
+  [Aplikacja webowa\n<<container>>\nBlazor WebAssembly] as web
+}
+
+rectangle "TupŻak" {
+  rectangle "Backend API\n<<container>>\nASP.NET Core" {
+    [Kontroler zapytań\n<<component>>\nC#] as controller
+    [Asystent AI\n<<component>>\nC#] as assistant
+    [Interpreter pytań\n<<component>>\nC#] as interpreter
+    [Katalog miejsc\n<<component>>\nC#] as catalog
+    [Planer trasy\n<<component>>\nC#] as planner
+    [Monitor automatów\n<<component>>\nC#] as monitor
+  }
+  database "Baza danych\n<<container>>\nPostgreSQL" as db
+  database "Pamięć podręczna\n<<container>>\nRedis" as cache
+}
+
+rectangle "Model językowy\n<<system zewnętrzny>>" as llm
+rectangle "Mosquitto\n<<system zewnętrzny>>\nBroker MQTT" as mosquitto
+rectangle "Automaty z kawą\n<<system zewnętrzny>>\nUrządzenia na kampusie" as machines
+
+student --> web : Zadaje pytania i ogląda mapę
+web --> controller : Wysyła zapytanie\nHTTPS/JSON
+controller --> assistant : Przekazuje zapytanie
+assistant --> interpreter : Interpretuje pytanie
+assistant --> catalog : Szuka celu
+assistant --> planner : Wyznacza trasę
+assistant --> monitor : Sprawdza dostępność
+interpreter --> llm : Pytanie\nHTTPS/JSON
+catalog --> db : Miejsca\nSQL
+planner --> db : Graf kampusu\nSQL
+monitor --> cache : Odczyt i zapis\nRESP
+monitor --> mosquitto : Subskrybuje stany\nMQTT
+machines --> mosquitto : Publikują stan\nMQTT
+@enduml
