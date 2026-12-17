@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+title TupŻak - C1 - Kontekst systemu
+Person(student, "Student", "Użytkownik kampusu")
+System(campus, "TupŻak", "Wyszukiwanie miejsc i tras")
+System_Ext(llm, "Model językowy", "System zewnętrzny")
+System_Ext(mosquitto, "Mosquitto", "Broker MQTT")
+System_Ext(machines, "Automaty z kawą", "Urządzenia na kampusie")
+Rel(student, campus, "Pyta o miejsca i trasy")
+Rel(campus, llm, "Przekazuje pytanie do interpretacji")
+Rel(campus, mosquitto, "Subskrybuje stany automatów")
+Rel(machines, mosquitto, "Publikują stan")
+SHOW_LEGEND()
+@enduml

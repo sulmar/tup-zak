@@ -1,0 +1,31 @@
+@startuml
+!include <C4/C4_Component>
+title TupŻak - C3 - Komponenty backendu
+Container(web, "Aplikacja webowa", "Blazor WebAssembly")
+System_Ext(llm, "Model językowy", "System zewnętrzny")
+ContainerDb(db, "Baza danych", "PostgreSQL")
+ContainerDb(cache, "Pamięć podręczna", "Redis")
+System_Ext(mosquitto, "Mosquitto", "Broker MQTT")
+System_Ext(machines, "Automaty z kawą", "Urządzenia na kampusie")
+Container_Boundary(api, "Backend API - ASP.NET Core") {
+  Component(controller, "Kontroler zapytań", "C#", "Obsługuje żądania HTTP")
+  Component(assistant, "Asystent AI", "C#", "Koordynuje obsługę pytania")
+  Component(interpreter, "Interpreter pytań", "C#", "Rozpoznaje intencje i parametry")
+  Component(catalog, "Katalog miejsc", "C#", "Wyszukuje miejsca")
+  Component(planner, "Planer trasy", "C#", "Wyznacza najkrótszą trasę")
+  Component(monitor, "Monitor automatów", "C#", "Aktualizuje i odczytuje stan w Redis")
+}
+Rel(web, controller, "Wysyła zapytanie", "HTTPS/JSON")
+Rel(controller, assistant, "Przekazuje zapytanie")
+Rel(assistant, interpreter, "Interpretuje pytanie")
+Rel(assistant, catalog, "Szuka celu")
+Rel(assistant, planner, "Wyznacza trasę")
+Rel(assistant, monitor, "Sprawdza dostępność")
+Rel(interpreter, llm, "Pytanie", "HTTPS/JSON")
+Rel(catalog, db, "Miejsca", "SQL")
+Rel(planner, db, "Graf kampusu", "SQL")
+Rel(monitor, cache, "Odczyt i zapis", "RESP")
+Rel(monitor, mosquitto, "Subskrybuje stany", "MQTT")
+Rel(machines, mosquitto, "Publikują stan", "MQTT")
+SHOW_LEGEND()
+@enduml

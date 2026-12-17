@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Container>
+title TupŻak - C2 - Kontenery
+Person(student, "Student", "Użytkownik kampusu")
+System_Ext(llm, "Model językowy", "System zewnętrzny")
+System_Ext(mosquitto, "Mosquitto", "Broker MQTT")
+System_Ext(machines, "Automaty z kawą", "Urządzenia na kampusie")
+System_Boundary(campus, "TupŻak") {
+  Container(web, "Aplikacja webowa", "Blazor WebAssembly")
+  Container(api, "Backend API", "ASP.NET Core")
+  ContainerDb(db, "Baza danych", "PostgreSQL")
+  ContainerDb(cache, "Pamięć podręczna", "Redis")
+}
+Rel(student, web, "Zadaje pytania i ogląda mapę")
+Rel(web, api, "Wysyła zapytanie", "HTTPS/JSON")
+Rel(api, llm, "Interpretacja", "HTTPS/JSON")
+Rel(api, db, "Miejsca i połączenia", "SQL")
+Rel(api, cache, "Odczyt i zapis stanu", "RESP")
+Rel(api, mosquitto, "Subskrybuje stany", "MQTT")
+Rel(machines, mosquitto, "Publikują stan", "MQTT")
+SHOW_LEGEND()
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+title TupŻak - C4 - Planer trasy
+interface IRoutePlanner {
+  +FindShortestPath(start: Location, destination: Location): Route
+}
+class DijkstraRoutePlanner {
+  -graph: CampusGraph
+  +FindShortestPath(start: Location, destination: Location): Route
+}
+class CampusGraph {
+  +GetNeighbors(location: Location): List<Connection>
+}
+class Location {
+  +Id: int
+  +Name: string
+}
+class Connection {
+  +Distance: double
+}
+class Route {
+  +TotalDistance: double
+  +Locations: List<Location>
+}
+IRoutePlanner <|.. DijkstraRoutePlanner
+DijkstraRoutePlanner --> CampusGraph
+DijkstraRoutePlanner ..> Route
+CampusGraph "1" o-- "*" Connection
+Connection --> "1" Location : początek
+Connection --> "1" Location : koniec
+Route --> "*" Location : przebiega przez
+@enduml
